@@ -53,11 +53,11 @@
       </p>
       <p class="seeking">
         I'm interested in opportunities involving robot foundation models, embodied AI, and robot learning.
-        Feel free to <a href="mailto:crystalz@andrew.cmu.edu">reach out</a>!
+        Feel free to <a href="#contact" class="reach-out">reach out</a>!
       </p>
       <p class="links">
-        <a href="mailto:crystalz@andrew.cmu.edu">Email</a> &nbsp;/&nbsp;
-        <a href="cv.pdf">CV</a> &nbsp;/&nbsp;
+        <a href="mailto:crystalz@andrew.cmu.edu" class="copy-email" data-email="crystalz@andrew.cmu.edu" title="Click to copy crystalz@andrew.cmu.edu" aria-live="polite"><span class="lbl">Email</span><span class="done" aria-hidden="true">Copied!</span></a> &nbsp;/&nbsp;
+        <a href="cv.pdf" target="_blank" rel="noopener">CV</a> &nbsp;/&nbsp;
         <a href="https://www.linkedin.com/in/crystal-zhou02/">LinkedIn</a>
       </p>
     </div>
@@ -215,28 +215,6 @@
 
     <details class="item expandable">
       <summary>
-        <span class="item-media"><img src="images/roboracer_path.jpg" alt="Plot of the car's executed path closely following the Silverstone track centerline, with time markers every 5 seconds"></span>
-        <span class="item-text">
-          <span class="title">From Grip to Drift: Controlling a Dynamically Accurate Simulator for an F1TENTH Race Car</span><br>
-          Abhinandan Vellanki, Sebin Jung, Andrea Vu, <strong>Crystal Zhou</strong>, Keerthi Gaddobanahalli Vijayakumar<br>
-          <em>Optimal Control &amp; Reinforcement Learning, CMU</em>
-          <span class="lede">A custom simulator and nonlinear MPC for a 1:10-scale F1TENTH (RoboRacer) car that laps the Silverstone circuit, as a step toward autonomous drifting.</span>
-          <span class="toggle"></span>
-        </span>
-      </summary>
-        <div class="more">
-          <p>Autonomous driving research mostly focuses on safe, everyday driving. Professional drivers, though, use skills like controlled drifting to recover when a car starts to slide on rain or snow. This project builds toward giving an autonomous car those skills, using an F1TENTH car (a 1:10-scale Formula 1 car) as the platform.</p>
-          <ul>
-            <li><strong>Dynamically accurate simulator:</strong> a PyBullet simulator built on a dynamic bicycle model with a simplified Pacejka "magic formula" tire model. It captures the tire forces and slip angles that matter at high speed and in a drift, with the goal of moving controllers from simulation to the real car.</li>
-            <li><strong>Line following with MPC:</strong> a nonlinear model predictive controller tracks the centerline of the Silverstone circuit, home of the British Grand Prix. It penalizes cross-track and heading error, keeps steering smooth, and sets target speeds that rise on straights and drop for corners.</li>
-            <li><strong>Drifting formulation:</strong> the team defined steady-state "drift equilibrium" points and linearized the dynamics around them, the basis for a drifting MPC.</li>
-          </ul>
-          <p>In simulation, the car completes a lap of Silverstone while staying close to the centerline. It holds about 5 m/s on straights and slows on its own for corners: to about 3 m/s through Stowe and about 1.5 m/s through the tight Loop. On some turns, like the Club, it takes a smoother line than the centerline, showing the controller respecting the car's physical limits. Closed-loop drifting, and switching automatically between line following and drifting, are next steps.</p>
-        </div>
-    </details>
-
-    <details class="item expandable">
-      <summary>
         <span class="item-media"><img src="images/cad_gnn.jpg" alt="Four simple machined CAD parts with pockets, slots and holes, rendered in green"></span>
         <span class="item-text">
             <span class="title">Faces to Features: Hierarchical GNNs for Machining Feature Recognition in B-Rep CAD Models</span><br>
@@ -264,6 +242,28 @@
             <img src="images/cad_gnn_fig5.jpg" alt="Four panels: (a) predicted per-face labels as a colored point cloud with 97% face accuracy, (b) a detailed view of the predictions, (c) ground-truth geometry, (d) the solid CAD parts">
             <figcaption>Per-face predictions from the best model on a simple part: (a) predictions, 97% of faces correct; (b) detailed view; (c) ground truth; (d) the solid parts. Faces are colored by predicted class, and misclassified faces are red.</figcaption>
           </figure>
+        </div>
+    </details>
+
+    <details class="item expandable">
+      <summary>
+        <span class="item-media"><img src="images/roboracer_path.jpg" alt="Plot of the car's executed path closely following the Silverstone track centerline, with time markers every 5 seconds"></span>
+        <span class="item-text">
+          <span class="title">From Grip to Drift: Controlling a Dynamically Accurate Simulator for an F1TENTH Race Car</span><br>
+          Abhinandan Vellanki, Sebin Jung, Andrea Vu, <strong>Crystal Zhou</strong>, Keerthi Gaddobanahalli Vijayakumar<br>
+          <em>Optimal Control &amp; Reinforcement Learning, CMU</em>
+          <span class="lede">A custom simulator and nonlinear MPC for a 1:10-scale F1TENTH (RoboRacer) car that laps the Silverstone circuit, as a step toward autonomous drifting.</span>
+          <span class="toggle"></span>
+        </span>
+      </summary>
+        <div class="more">
+          <p>Autonomous driving research mostly focuses on safe, everyday driving. Professional drivers, though, use skills like controlled drifting to recover when a car starts to slide on rain or snow. This project builds toward giving an autonomous car those skills, using an F1TENTH car (a 1:10-scale Formula 1 car) as the platform.</p>
+          <ul>
+            <li><strong>Dynamically accurate simulator:</strong> a PyBullet simulator built on a dynamic bicycle model with a simplified Pacejka "magic formula" tire model. It captures the tire forces and slip angles that matter at high speed and in a drift, with the goal of moving controllers from simulation to the real car.</li>
+            <li><strong>Line following with MPC:</strong> a nonlinear model predictive controller tracks the centerline of the Silverstone circuit, home of the British Grand Prix. It penalizes cross-track and heading error, keeps steering smooth, and sets target speeds that rise on straights and drop for corners.</li>
+            <li><strong>Drifting formulation:</strong> the team defined steady-state "drift equilibrium" points and linearized the dynamics around them, the basis for a drifting MPC.</li>
+          </ul>
+          <p>In simulation, the car completes a lap of Silverstone while staying close to the centerline. It holds about 5 m/s on straights and slows on its own for corners: to about 3 m/s through Stowe and about 1.5 m/s through the tight Loop. On some turns, like the Club, it takes a smoother line than the centerline, showing the controller respecting the car's physical limits. Closed-loop drifting, and switching automatically between line following and drifting, are next steps.</p>
         </div>
     </details>
   </section>
@@ -319,6 +319,27 @@
     <p>Co-captain of the CMU NCAA DIII Varsity Women's Tennis team; All-American in singles and doubles (2021–2023).</p>
   </section>
 
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="contact">
+    <h2>Contact me</h2>
+    <p class="section-note">Questions, collaborations, or opportunities — drop me a note and I'll get back to you.</p>
+    <form class="contact-form" action="https://formsubmit.co/crystalz@andrew.cmu.edu" method="POST">
+      <input type="hidden" name="_subject" value="New message from your website">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <div class="form-foot">
+        <button type="submit">Send message</button>
+        <span class="form-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
 
 </main>
 <script>
@@ -330,6 +351,66 @@
     var next = current === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // "Email" link: copy the address instead of opening a mail app.
+  document.querySelectorAll('.copy-email').forEach(function (link) {
+    var timer;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var email = link.dataset.email;
+      var done = function () {
+        link.classList.add('copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { link.classList.remove('copied'); }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(done, function () { fallbackCopy(email) && done(); });
+      } else if (fallbackCopy(email)) { done(); }
+      else { window.location.href = 'mailto:' + email; }
+    });
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+
+  // "reach out" link: scroll to the contact form and put the cursor in it.
+  document.querySelectorAll('.reach-out').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var section = document.getElementById('contact');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      section.classList.remove('flash'); void section.offsetWidth; section.classList.add('flash');
+      setTimeout(function () { section.querySelector('input[name="name"]').focus({ preventScroll: true }); }, 450);
+      history.replaceState(null, '', '#contact');
+    });
+  });
+
+  // Contact form: send in the background so visitors stay on the page.
+  var form = document.querySelector('.contact-form');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button');
+    btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) === 'false') throw d; }); })
+      .then(function () {
+        form.reset(); status.classList.add('ok');
+        status.textContent = "Thanks! Your message is on its way.";
+      })
+      .catch(function () {
+        status.classList.add('err');
+        status.textContent = "Hmm, that didn't send. You can email me at crystalz@andrew.cmu.edu instead.";
+      })
+      .then(function () { btn.disabled = false; });
   });
 </script>
 </body>

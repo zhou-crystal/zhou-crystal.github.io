@@ -313,3 +313,94 @@ footer {
   background: var(--hover-bg);
   border-radius: 0 4px 4px 0;
 }
+
+/* ---------- copy-to-clipboard email link ---------- */
+/* Both labels sit in the same spot, so the link keeps one width and the
+   "Email / CV / LinkedIn" row doesn't shift when the text swaps. */
+.copy-email { display: inline-grid; justify-items: center; }
+.copy-email > span { grid-area: 1 / 1; transition: opacity 0.15s ease; }
+.copy-email .done { opacity: 0; }
+.copy-email.copied .lbl { opacity: 0; }
+.copy-email.copied .done { opacity: 1; }
+.copy-email.copied { color: #2e9e5b; }
+:root[data-theme="dark"] .copy-email.copied { color: #5fd08f; }
+
+/* ---------- contact form ---------- */
+/* Set apart from the CV sections as its own card, with a divider above. */
+.contact {
+  scroll-margin-top: 24px;
+  text-align: center;
+  margin-top: 56px;
+  padding: 28px 24px 8px;
+  background: var(--hover-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  top: -29px;
+  left: 50%;
+  width: 48px;
+  height: 2px;
+  margin-left: -24px;
+  border-radius: 2px;
+  background: var(--link);
+  opacity: 0.6;
+}
+.contact h2 { margin-top: 0; }
+.contact .section-note { max-width: 560px; margin-left: auto; margin-right: auto; }
+.contact.flash { animation: flash 1.4s ease; }
+@keyframes flash {
+  0%, 30% { border-color: var(--link); box-shadow: 0 0 0 4px color-mix(in srgb, var(--link) 25%, transparent); }
+  100% { border-color: var(--border); box-shadow: 0 0 0 4px transparent; }
+}
+.contact-form { display: grid; gap: 12px; max-width: 560px; margin: 0 auto 32px; text-align: left; }
+.contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.contact-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.contact-form input, .contact-form textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.contact-form textarea { resize: vertical; min-height: 110px; }
+.contact-form input:focus, .contact-form textarea:focus {
+  outline: none;
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 20%, transparent);
+}
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.form-status:empty { display: none; }
+.contact-form button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 18px;
+  border: 1px solid var(--link);
+  border-radius: 6px;
+  background: var(--link);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+:root[data-theme="dark"] .contact-form button { color: #121212; }
+.contact-form button:hover { background: var(--link-hover); border-color: var(--link-hover); }
+.contact-form button:disabled { opacity: 0.6; cursor: wait; }
+.contact-form button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.form-status { font-size: 13px; color: var(--muted); }
+.form-status.ok { color: #2e9e5b; }
+.form-status.err { color: #c0392b; }
+@media (prefers-reduced-motion: reduce) { .contact.flash { animation: none; } }
+@media (max-width: 640px) {
+  .contact-form .row { grid-template-columns: 1fr; }
+  .contact { padding: 22px 16px 4px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .contact-form button { color: #121212; }
+  :root:not([data-theme="light"]) .copy-email.copied { color: #5fd08f; }
+}
